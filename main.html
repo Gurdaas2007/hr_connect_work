@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💖</title>
+
+<style>
+    button:hover{
+        background-color: aqua;
+
+    }
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background:#ffe6ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    width:850px;
+    background:#ffc0cb;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    display:none;
+}
+
+.card.active{
+    display:block;
+}
+
+h2{
+    margin-bottom:10px;
+}
+
+p{
+    font-size:14px;
+    color:#333;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.yes{
+    background:red;
+    color:white;
+}
+
+.no{
+    background:blue;
+    color:white;
+    position:absolute;
+}
+
+.btn-box{
+    margin-top:20px;
+    position:relative;
+    height:80px;
+}
+
+.gifts{
+    display:flex;
+    justify-content:space-around;
+    margin-top:20px;
+}
+
+.gift{
+    background:#ffe6ec;
+    padding:15px;
+    border-radius:15px;
+}
+ .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear infinite;
+        z-index: 1;
+        pointer-events: none;
+
+    }
+     .option1, .last{
+    width:450px;
+    background:#fca8b6;
+    border-radius:15px;
+    padding:20px;
+  }
+
+  .option1{ height:280px; margin-left: 170PX; }
+  .last{ height:100px; margin-left: 170PX; }
+
+  .quiz{
+    border:none;
+    width:400px;
+    height:35px;
+    background:white;
+    border-radius:10px;
+    margin:6px 0;
+    cursor:pointer;
+  }
+
+  .quiz:hover{
+    background:#ee3838;
+    color:white;
+  }
+
+  .error{
+    color:#c9184a;
+    font-size:13px;
+    margin-top:10px;
+    display:none;
+    animation:shake 0.3s;
+  }
+
+  @keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-4px)}
+    50%{transform:translateX(4px)}
+    75%{transform:translateX(-4px)}
+    100%{transform:translateX(0)}
+  }
+
+  .back{
+    margin-top:15px;
+    background:red;
+    color:white;
+    border-radius:20px;
+    width:120px;
+    height:35px;
+  }
+
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+    
+
+        h1 {
+            color: #880e4f;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 50px;
+        }
+
+        /* The Polaroid Card Style */
+        .BOX {
+            background: white;
+            padding: 10px 10px ;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        .BOX{background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+            width: 190PX;
+        }
+
+        .BOX:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .BOX:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 30;
+        }
+
+        .BOX img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        .BOX p {
+            margin-top: -4px;
+            font-style: italic;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+.scroll-div{
+  width: 850px;
+  height:520px;          /* REQUIRED */
+  
+  overflow-y:auto;       /* ENABLE SCROLL */
+  overflow-x:hidden;
+  direction:ltr;         /* FORCE RIGHT SIDE SCROLLBAR */
+  padding:20px;
+  
+
+margin-right: 100px;
+}
+  
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div class="card active" id="s1">
+    <img src="you mine.jpeg" width="80px">
+    <h2>Will you be mine 🥺?</h2>
+    <p>Life is an incredible journey, and I want to spend every second of it with you.</p>
+    <div class="btn-box">
+        <center>
+        <button class="yes" onmouseover="moveNo(this)">YES</button>
+        <button class="no"  onclick="next(2)">NO</button>
+        </center>
+    </div>
+</div>
+
+<!-- Screen 2 -->
+<div class="card" id="s2">
+    <img src="cry.jpeg" style="width: 100px;height: 100px;">
+    <h2>Think again 😭</h2>
+     <p>Life is an incredible journey, and I want to spend every second of it with you.</p>
+   
+    <button class="yes"   onmouseover="moveNo(this)">YES</button>
+     <button class="no" onclick="next(3)" >NO</button>
+
+</div>
+
+<!-- Screen 3 -->
+<div class="card" id="s3">
+    <img src="ANRGY.jpeg" style="width: 100px;height: 100px;">
+    
+    <h2>Are you sure 😡?</h2>
+        <p>Life is an incredible journey, and I want to spend every second of it with you.</p>
+
+    <button class="yes"  onmouseover="moveNo(this)" >YES</button>
+    
+    
+     <button class="no" onclick="next(4)">NO</button>
+
+</div>
+
+
+
+<!-- Screen 4 -->
+<div class="card" id="s4">
+    <img src="see this.jpeg" style="width: 100px;height: 100px;">
+    <h2>See this 🥺</h2>
+    <p>Life is an incredible journey, and I want to spend every second of it with you.</p>
+
+    <button class="yes" onclick="next(5)" style="width: 500px; height: 100px; position: relative 100px; border-radius: 100px;  letter-spacing: 5px;">YES</button>
+</div>
+
+<!-- Screen 5 -->
+<div class="card" id="s5">
+    <img src="happy valentine.jpeg" style="width: 120px; height: 100px;">
+    <h2>Happy Valentine Day Baby 💍</h2>
+    <p>
+        Every second with you is a celebration.  
+        You are the spark that makes my world brighter ✨
+    </p>
+    <button class="yes" onclick="next(6)" > See My GIFTS</button>
+</div>
+<!-- Screen 6 -->
+<div class="card" id="s6">
+    <h2>Something for You 🎁</h2>
+    <div class="gifts">
+        <button onclick="next(7)"  class="gift 1">Gift 1 💝</button>
+       <button onclick="next(10)" class="gift 2"> Gift 2 🧸</button>
+        <button  onclick="next(11)"   class="gift">Gift 3 💌</button >
+    </div>
+    <br>
+    <a href="SPLASH RED.HTML"><button class="yes" >Finally ❤️</button></a>
+</div>
+
+<!-- screen  QUIZ 1 -->
+<center>
+<div class="card " id="s7">
+    
+  <h2>Quiz for you 😉</h2>
+ 
+  <div class="option1" >
+    <p>Who is the absolute boss in this relationship? 😏</p>
+
+    <button onclick="wrong('e1')" class="quiz">Obviously You</button>
+    <button onclick="next(8)" class="quiz">Me</button>
+    <button onclick="wrong('e1')" class="quiz">My Mom</button>
+  
+
+    <div class="error" id="e1">Oops, please try again 💗</div>
+  </div>
+</div>
+</center>
+
+<!-- QUIZ 2 -->
+<center>
+<div class="card" id="s8">
+  <h2>Quiz for you 😘</h2>
+  <div class="option1">
+    <p>Where do I plan to spend the rest of my life 🥹</p>
+
+    <button onclick="wrong('e2')" class="quiz">Paris</button>
+    <button onclick="next(9)" class="quiz">In Your Heart</button>
+    <button onclick="wrong('e2')" class="quiz">On Mars</button>
+
+    <div class="error" id="e2">Oops, please try again ❤️</div>
+  </div>
+</div>
+</center>
+
+<!-- quiz  RESULT -->
+<center>
+<div class="card" id="s9" style="text-align: center;">
+  <h2>Quiz Result 🥹</h2>
+  <div class="last">
+    <p>Yay! You passed the test!  
+    You really love me 💗</p>
+  </div>
+
+  <button class="back" onclick="next(6)">← Back</button>
+</div>
+</center>
+
+
+<!--screen  GIFT -2 -->
+<center>
+ <div class="card" id="s10">
+        
+      <H2>  A LETTER FOR YOU </h2>
+
+        <DIV class="SMALL LETTER" style="background-color: antiquewhite; border: black; width: 850px; height: 200px; border-radius: 10px;">
+       <pre style="text-align: left; font-family: fantasy;" >
+<i>
+   MY baby,
+   
+   THANK  YOU  FOR  BEING  MY  PERSON  I  WANT  TO  HOLD THROUGH  EVERY 
+   SEASON  OF  LIFE .  YOU  ARE  MY  HOME  .  YOU  ARE  MY  EVERYTHING , 
+   AND  I LOVE  YOU  SO SO  MUCH . BE  THE  SAME  AS  YOU  ARE  AND  NO
+   SORRY  FOR  IRRATING  YOU . NO  ONE   CAN  REPLACE  YOU  FROM  MY  HEART 
+   , UR  ALWAYS  BE  MY....
+   
+   FOREVER YOURS ......
+       </i>
+
+</pre>
+                     <button class="yes" onclick="next(6)"> <--back</button>
+
+       
+        </DIV>
+    </div>
+    </center>
+
+    <!--GIFT -3-->
+    
+    <center>
+    <div class="card" id="s11">
+     <div class="scroll-div" >
+    <h1 style="text-align: center;">Look at this cutie 😭</h1>
+    <CENTER>
+    <div class="grid">
+        <div class="BOX">
+            
+<img src="mom and dad.jpeg" alt="Sweet Hello" style="height: 250PX; " >
+            <p>Sweet Hello</p>
+        </div>
+        <div class="BOX" style="text-align: left;">
+<img src="vansh and alka.jpeg" alt="True Smile" style="height: 250PX; width: 180PX;">
+            <p>True Smile</p>
+        </div>
+        <div class="BOX">
+<img src="raja and harman.jpeg" alt="Perfect Day" style="height: 250PX;">
+            <p>Perfect Day</p>
+        </div>
+        <div class="BOX" style="text-align: left;">
+<img src="mona and alka.jpeg" alt="Only Us" style="height: 250PX;">
+            <p>Only Us</p>
+        </div>
+        <div class="BOX">
+            <img src="simran and pappu.jpeg" alt="My Home" style="height: 250PX; width: 180PX;">
+            <p>My Home</p>
+        </div>
+        <div class="BOX">
+            <img src="sejal and pummy.jpeg" alt="Forever Us" style="height :250PX; ">
+            <p>Forever Us</p>
+        </div>
+        <button class="yes" onclick="next(6)"> <--back</button>
+
+    </div>
+</div>
+</CENTER>
+</center>
+</PRE>
+
+<script>
+function next(n){
+    document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+}
+
+function moveNo(btn){
+    btn.style.left = Math.random()*250 + "px";
+    btn.style.top = Math.random()*50 + "px";
+}
+
+
+    function createFlower() {
+        const flower = document.createElement("div");
+        flower.className="flower";
+        
+        flower.innerHTML = "🌸";
+
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+        flower.style.fontSize = (16 + Math.random() * 20) + "px";
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+            flower.remove();
+        }, 8000);
+    }
+
+    setInterval(createFlower, 300);
+
+    function wrong(id){
+  const error=document.getElementById(id);
+  error.style.display="block";
+  error.style.animation="none";
+  error.offsetHeight;
+  error.style.animation="shake 0.3s";
+}
+
+</script>
+
+
+</body>
+</html>
